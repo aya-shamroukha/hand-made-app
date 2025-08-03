@@ -19,23 +19,24 @@ import '../../../core/resources/app_string.dart';
 import '../../share/custom_button.dart';
 import '../../share/toast.dart';
 
+// ignore: must_be_immutable
 class NewPasswordScreen extends StatelessWidget {
   NewPasswordScreen({super.key});
 
   final GlobalKey<FormState> _key = GlobalKey<FormState>();
+  TextEditingController newpassword = TextEditingController();
   @override
   Widget build(BuildContext context) {
     var screenHeight = MediaQuery.of(context).size.height;
-    TextEditingController newpassword = TextEditingController();
 
     return BlocConsumer<ResetPasswordBloc, ResetPasswordState>(
       listener: (context, state) {
-        if (state is SendEmailSuccessState) {
+        if (state is SendNewPasswordSuccessState) {
           Navigator.of(context).pushNamed('login');
           showTost(
               message: AppStrings.checkYouremail.tr(),
               state: ToastState.success);
-        } else if (state is SendEmailFieldState) {
+        } else if (state is SendNewPasswordFieldState) {
           showTost(message: AppStrings.failed.tr(), state: ToastState.error);
         }
       },
@@ -51,14 +52,11 @@ class NewPasswordScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          SizedBox_width(
-                            width: 100.w,
-                          ),
-                          PositionedForIcon(top: screenHeight * 0.04),
-                        ],
+                      SizedBox(
+                        height: screenHeight * 0.08,
+                        child: Stack(children: [
+                          PositionedForIcon(top: screenHeight * 0.01, left: 0)
+                        ]),
                       ),
                       SizedBox_Height(height: 60.h),
                       Image.asset(AppAssets.forgetPassword),

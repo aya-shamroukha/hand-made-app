@@ -1,10 +1,11 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
+// ignore_for_file: public_member_api_docs, sort_constructors_first, use_build_context_synchronously
 // ignore_for_file: must_be_immutable
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hand_made_app/core/resources/app_assets.dart';
 import 'package:hand_made_app/feature/home/bloc/location_details/location_details_bloc.dart';
 import 'package:hand_made_app/feature/home/bloc/location_details/location_details_event.dart';
 import 'package:hand_made_app/feature/home/bloc/location_details/location_details_state.dart';
@@ -16,7 +17,6 @@ import 'package:hand_made_app/feature/share/sized_box.dart';
 import '../../../core/config/local_storage/sqflite.dart';
 import '../../../core/resources/app_color.dart';
 import '../../../core/resources/app_string.dart';
-import '../../share/positioned_for_icon.dart';
 
 class LocationDetailsScreen extends StatelessWidget {
   final bool fromCart;
@@ -42,35 +42,28 @@ class LocationDetailsScreen extends StatelessWidget {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          SizedBox_width(width: 17.w),
-                          Row(
-                            children: [
-                              Image.asset(
-                                'assets/images/map (1).png',
-                                width: screenWidth * 0.1,
-                                // height: screenHeight * 0.2,
-                                //   fit: BoxFit.fitWidth,
-                              ),
-                              SizedBox_width(width: 7.w),
-                              Text(
-                                AppStrings.LocationDetails.tr(),
-                                style: Theme.of(context).textTheme.displayLarge,
-                              ),
-                            ],
-                          ),
-                          Row(
-                            children: [
-                              PositionedForIcon(
-                                onPressed: () {
-                                  Navigator.of(context).pop();
-                                },
-                              ),
-                            ],
-                          )
-                        ],
+                      SizedBox(
+                        height: screenHeight * 0.08,
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Image.asset(
+                                 AppAssets.map,
+                                  width: screenWidth * 0.1,
+                                ),
+                                SizedBox_width(width: 7.w),
+                                Text(
+                                  AppStrings.LocationDetails.tr(),
+                                  style:
+                                      Theme.of(context).textTheme.displayLarge,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 15.0),
@@ -149,8 +142,9 @@ class LocationDetailsScreen extends StatelessWidget {
                                       details: bloc.details.text,
                                     )));
                                 print(bloc.list);
-                                await Future.delayed(Duration(seconds: 1));
-                                if (this.fromCart) {
+                                await Future.delayed(
+                                    const Duration(seconds: 1));
+                                if (fromCart) {
                                   Navigator.of(context).pushNamed(
                                       'finalorder'); // From cart → final order
                                 } else {

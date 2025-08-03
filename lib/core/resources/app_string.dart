@@ -126,4 +126,6 @@ class AppStrings {
   static String availableQuantity = 'Available Quantity';
   static String enterTheVaildNumber = 'Please enter a valid number';
   static String theOrderGetSuccessfully = 'The order get successfully';
+   // static String search = 'Out Of Stock';
+
 }

@@ -7,4 +7,16 @@ class AiEventSuccess extends AiBlocEvent {
 
   AiEventSuccess({required this.aiModel});
 }
-class DownloadImageEvent extends AiBlocEvent{}
+
+class AIVaseEventSuccess extends AiBlocEvent {
+  final VaseTableModel vaseModel;
+
+  AIVaseEventSuccess({required this.vaseModel});
+}
+
+class DownloadImageEvent extends AiBlocEvent {
+  // final String craftImageUrl;
+  // DownloadImageEvent({required this.craftImageUrl});
+}
+
+class AiEventInitial extends AiBlocEvent {}

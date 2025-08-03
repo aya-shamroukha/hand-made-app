@@ -26,12 +26,11 @@ class PositionedForIcon extends StatelessWidget {
   final Color? iconColor;
   @override
   Widget build(BuildContext context) {
+  //  final isRtl = getIt.get<SharedPreferences>().getString('languagecode') == 'ar';
     return Positioned(
       top: top,
-      left: getIt.get<SharedPreferences>().getString('languagecode') == 'ar'
-          ? 0
-          : 0,
-      right: null,
+      left: left,
+      right: right,
       bottom: bottom,
       child: Padding(
         padding: const EdgeInsets.all(8.0),

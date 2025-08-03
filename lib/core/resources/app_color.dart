@@ -7,8 +7,8 @@ class AppColor {
   // static Color background = const Color(0xFFf5f4f4);
   static Color background = const Color(0xFFEFEBE9);
   //static Color brownText = const Color(0xFFcdac81);
-  static Color brownText = const Color(0xffCFB8A8);
-  static Color brown = const Color(0xFF795548);
+  static Color brownText = const Color.fromRGBO(207, 184, 168, 1);
+  static Color brown = const Color.fromRGBO(121, 85, 72, 1);
   static Color blodbrownText = const Color(0xFF907E71);
   static Color lightbrownText = const Color(0xFFDFD3C3);
   static Color grey = const Color(0xffD9D9D9);

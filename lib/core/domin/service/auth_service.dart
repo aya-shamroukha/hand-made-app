@@ -10,174 +10,168 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../model/auth_model/reset_password_model.dart';
 
 abstract class AuthService {
-  logOut();
-  signUp(SignUpModel signup);
-  logIn(LogInModel login);
-  sendEmail(SendEmailModel email);
-  sendCode(SendCodeModel code);
-  sendPassword(SendPasswordModel password);
-  late String baseUrl = 'http://199.192.19.220:5400/';
+  Future<Either<ErrorModel, bool>> logOut();
+  Future<Either<ErrorModel, bool>> signUp(SignUpModel signup);
+  Future<Either<ErrorModel, bool>> logIn(LogInModel login);
+  Future<Either<ErrorModel, bool>> sendEmail(SendEmailModel email);
+  Future<Either<ErrorModel, bool>> sendCode(SendCodeModel code);
+  Future<Either<ErrorModel, bool>> sendPassword(SendPasswordModel password);
 }
 
 class AuthServiceImpl extends AuthService {
-  @override
-  Future<Either<ErrorModel, bool>> logIn(login) async {
-    Dio dio = Dio();
-    try {
-      Response response = await dio.post('${baseUrl}customers/login',
-          options: Options(sendTimeout: const Duration(seconds: 60), headers: {
-            "Content-Type": "application/json",
-            "Connection": "keep-alive"
-          }),
-          data: login.toJson());
+  final Dio _dio;
+  final String _baseUrl = 'http://159.198.75.161:1220/';
 
-      if (response.statusCode == 200) {
-        print(response.data);
-        print(response.data['token']);
-        await getIt
-            .get<SharedPreferences>()
-            .setString('token', response.data['token']);
-        return const Right(true); // Return success
-      } else {
-        return Left(
-            ErrorModel(message: 'The Status Code is not 200')); // Return error
-      }
-    } on DioException catch (e) {
-      return Left(ErrorModel(message: e.message.toString())); // Return error
+  AuthServiceImpl() : _dio = Dio() {
+    _dio.options.sendTimeout = const Duration(seconds: 60);
+    _dio.options.headers = {
+      "Content-Type": "application/json",
+      "Connection": "keep-alive",
+    };
+  }
+
+  // Helper to handle Dio errors and return a consistent ErrorModel
+  ErrorModel _handleDioError(DioException e) {
+    String errorMessage;
+    if (e.response != null) {
+      // The server responded with an error.
+      // A 400 Bad Request error often includes a message in the response body.
+      print("Error response data: ${e.response?.data}");
+      // Try to parse a specific message from the server response.
+      // The key 'message' or 'error' might vary depending on your API.
+      errorMessage = e.response?.data?['message'] ??
+          e.response?.data?['error'] ??
+          'An unknown error occurred.';
+    } else {
+      // Something happened in setting up or sending the request that triggered an Error
+      errorMessage = e.message ?? 'A network error occurred.';
     }
+    print("DioException: $errorMessage");
+    return ErrorModel(message: errorMessage);
   }
 
   @override
-  Future<Either<ErrorModel, bool>> signUp(signup) async {
-    Dio dio = Dio();
+  Future<Either<ErrorModel, bool>> logIn(LogInModel login) async {
     try {
-      Response response = await dio.post('${baseUrl}customers/register',
-          options: Options(sendTimeout: const Duration(seconds: 60), headers: {
-            "Content-Type": "application/json",
-            "Connection": "keep-alive"
-          }),
-          data: signup.toJson());
+      final response = await _dio.post(
+        '${_baseUrl}customers/login',
+        data: login.toJson(),
+      );
+
       if (response.statusCode == 200) {
-        print(response);
-        print(response.data['token']);
-        getIt
+        print(response.data);
+        await getIt
             .get<SharedPreferences>()
             .setString('token', response.data['token']);
         return const Right(true);
       } else {
-        print(ErrorModel(message: 'The Status Code is not 200').message);
-        return Left(ErrorModel(message: 'The Status Code is not 200'));
+        return Left(ErrorModel(
+            message: 'Request failed with status: ${response.statusCode}.'));
       }
     } on DioException catch (e) {
-      return Left(ErrorModel(message: e.message.toString())); // Return error
+      return Left(_handleDioError(e));
     }
   }
 
   @override
-  logOut() async {
-    Dio dio = Dio();
+  Future<Either<ErrorModel, bool>> signUp(SignUpModel signup) async {
     try {
-      Response response = await dio.post(
-        '${baseUrl}customers/logout',
+      final response = await _dio.post(
+        '${_baseUrl}customers/register',
+        data: signup.toJson(),
+      );
+      if (response.statusCode == 200) {
+        print(response.data);
+        await getIt
+            .get<SharedPreferences>()
+            .setString('token', response.data['token']);
+        return const Right(true);
+      } else {
+        return Left(ErrorModel(
+            message: 'Request failed with status: ${response.statusCode}.'));
+      }
+    } on DioException catch (e) {
+      return Left(_handleDioError(e));
+    }
+  }
+
+  @override
+  Future<Either<ErrorModel, bool>> logOut() async {
+    try {
+      final response = await _dio.post(
+        '${_baseUrl}customers/logout',
         options: Options(sendTimeout: const Duration(seconds: 60), headers: {
-          "Content-Type": "application/json",
-          "Connection": "keep-alive",
           "Authorization":
               "Token ${getIt.get<SharedPreferences>().getString('token')}"
         }),
       );
       if (response.statusCode == 200) {
-        print(response);
-        // print(response.data['token']);
-        // getIt
-        //     .get<SharedPreferences>()
-        //     .setString('token', response.data['token']);
-        return true;
+        print(response.data);
+        return const Right(true);
       } else {
-        print(ErrorModel(message: 'The Status Code is not 200').message);
-        return false;
+        return Left(ErrorModel(
+            message: 'Request failed with status: ${response.statusCode}.'));
       }
     } on DioException catch (e) {
-      print(ExceptionModel(message: e.message.toString()).message);
-      return false;
+      return Left(_handleDioError(e));
     }
   }
 
   @override
-  sendCode(code) async {
-    Dio dio = Dio();
+  Future<Either<ErrorModel, bool>> sendCode(SendCodeModel code) async {
     try {
-      Response response = await dio.post(
-        '${baseUrl}reset/code',
+      final response = await _dio.post(
+        '${_baseUrl}reset/code',
         data: code.toJson(),
-        options: Options(sendTimeout: const Duration(seconds: 60), headers: {
-          "Content-Type": "application/json",
-          "Connection": "keep-alive",
-        }),
       );
       if (response.statusCode == 200) {
-        print(response);
-
-        return true;
+        print(response.data);
+        return const Right(true);
       } else {
-        return 
-            ErrorModel(message: 'The Status Code is not 200'); // Return error
+        return Left(ErrorModel(
+            message: 'Request failed with status: ${response.statusCode}.'));
       }
     } on DioException catch (e) {
-      return Left(ErrorModel(message: e.message.toString())); // Return error
+      return Left(_handleDioError(e));
     }
   }
 
   @override
- sendEmail(email) async {
-    Dio dio = Dio();
+  Future<Either<ErrorModel, bool>> sendEmail(SendEmailModel email) async {
     try {
-      Response response = await dio.post(
-        '${baseUrl}reset/email',
+      final response = await _dio.post(
+        '${_baseUrl}reset/email',
         data: email.toJson(),
-        options: Options(sendTimeout: const Duration(seconds: 60), headers: {
-          "Content-Type": "application/json",
-          "Connection": "keep-alive",
-        }),
       );
-       if (response.statusCode == 200) {
-        print(response);
-
-        return true;
+      if (response.statusCode == 200) {
+        print(response.data);
+        return const Right(true);
       } else {
-        print(ErrorModel(message: 'The Status Code is not 200').message);
-        return false;
+        return Left(ErrorModel(
+            message: 'Request failed with status: ${response.statusCode}.'));
       }
     } on DioException catch (e) {
-      print(ExceptionModel(message: e.message.toString()).message);
-      return false;
-    
+      return Left(_handleDioError(e));
     }
   }
 
   @override
-  sendPassword(password) async {
-    Dio dio = Dio();
+  Future<Either<ErrorModel, bool>> sendPassword(
+      SendPasswordModel password) async {
     try {
-      Response response = await dio.post(
-        '${baseUrl}reset/password',
+      final response = await _dio.post(
+        '${_baseUrl}reset/password',
         data: password.toJson(),
-        options: Options(sendTimeout: const Duration(seconds: 60), headers: {
-          "Content-Type": "application/json",
-          "Connection": "keep-alive",
-        }),
       );
       if (response.statusCode == 200) {
-        print(response);
-
-        return true;
+        print(response.data);
+        return const Right(true);
       } else {
-        print(ErrorModel(message: 'The Status Code is not 200').message);
-        return false;
+        return Left(ErrorModel(
+            message: 'Request failed with status: ${response.statusCode}.'));
       }
     } on DioException catch (e) {
-      print(ExceptionModel(message: e.message.toString()).message);
-      return false;
+      return Left(_handleDioError(e));
     }
   }
 }

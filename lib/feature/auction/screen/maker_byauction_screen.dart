@@ -32,14 +32,11 @@ class MakerByAuctionScreen extends StatelessWidget {
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  SizedBox_width(
-                    width: 100.w,
-                  ),
-                  PositionedForIcon(top: screenHeight * 0.04),
-                ],
+              SizedBox(
+                height: screenHeight * 0.08,
+                child: Stack(children: [
+                  PositionedForIcon(top: screenHeight * 0.01, left: 15.w)
+                ]),
               ),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -78,42 +75,30 @@ class MakerByAuctionScreen extends StatelessWidget {
                                     // leading: ClipRRect(
                                     //   borderRadius: BorderRadius.circular(30),
                                     //   child: Image.network(
-                                    //     'http://199.192.19.220:5400${state.model[index].maker_details.image}',
+                                    //     'http://159.198.75.161:1220/${state.model[index].maker_details.image}',
                                     //     width: 70,
                                     //     height: 100,
                                     //     fit: BoxFit.fill,
-                                    //     loadingBuilder:
-                                    //         (context, error, stackTrace) {
-                                    //       if (stackTrace == null) {
-                                    //         return Image.network(
-                                    //             width: 70,
-                                    //             height: 100,
-                                    //             fit: BoxFit.fill,
-                                    //             'http://199.192.19.220:5400${state.model[index].maker_details.image}');
-                                    //       } else {
-                                    //         return Shimmer.fromColors(
-                                    //           baseColor: Colors.grey.shade300,
-                                    //           highlightColor:
-                                    //               Colors.grey.shade100,
-                                    //           child: ShimmerBodyForImage(
-                                    //             width: 70.w,
-                                    //             height: 100.h,
-                                    //           ),
-                                    //         );
-                                    //       }
-                                    //     },
-                                    //     errorBuilder:
-                                    //         (context, error, stackTrace) {
+                                    //     loadingBuilder: (BuildContext context, Widget child, ImageChunkEvent? loadingProgress) {
+                                    //       if (loadingProgress == null) return child;
                                     //       return Shimmer.fromColors(
                                     //         baseColor: Colors.grey.shade300,
-                                    //         highlightColor:
-                                    //             Colors.grey.shade100,
+                                    //         highlightColor: Colors.grey.shade100,
+                                    //         child: ShimmerBodyForImage(
+                                    //           width: 70.w,
+                                    //           height: 100.h,
+                                    //         ),
+                                    //       );
+                                    //     },
+                                    //     errorBuilder: (context, error, stackTrace) {
+                                    //       return Shimmer.fromColors(
+                                    //         baseColor: Colors.grey.shade300,
+                                    //         highlightColor: Colors.grey.shade100,
                                     //         child: const ShimmerBodyForImage(
                                     //           width: 70,
                                     //           height: 100,
                                     //         ),
                                     //       );
-                                    //     },
                                     //   ),
                                     // ),
                                     title: Text(

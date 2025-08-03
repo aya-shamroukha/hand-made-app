@@ -1,11 +1,10 @@
 import 'package:dio/dio.dart';
 
-
 import '../model/error_model.dart';
 
 abstract class DiscountService {
   getAllDiscount();
-  late String baseUrl = 'http://199.192.19.220:5400/';
+  late String baseUrl = 'http://159.198.75.161:1220/';
 }
 
 class DiscountImpl extends DiscountService {
@@ -17,7 +16,7 @@ class DiscountImpl extends DiscountService {
           options: Options(sendTimeout: const Duration(seconds: 60), headers: {
             "Connection": "keep-alive",
             "Authorization":
-                'Token 312cf2d49d5b03d61839937a5652bc56be94eb7c'
+                 'Token 50c34572991dbff5d4840864515dee1a73209590'
           }));
 
       if (response.statusCode == 200) {

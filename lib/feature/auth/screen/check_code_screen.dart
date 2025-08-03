@@ -53,14 +53,11 @@ class CheckCodeScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            SizedBox_width(
-                              width: 100.w,
-                            ),
-                            PositionedForIcon(top: screenHeight * 0.04),
-                          ],
+                        SizedBox(
+                          height: screenHeight * 0.08,
+                          child: Stack(children: [
+                            PositionedForIcon(top: screenHeight * 0.01, left: 0)
+                          ]),
                         ),
                         SizedBox_Height(height: screenHeight * 0.06.h),
                         Image.asset(AppAssets.forgetPassword),
@@ -69,11 +66,10 @@ class CheckCodeScreen extends StatelessWidget {
                           child: Pinput(
                             controller: _pinController,
                             validator: (val) {
-                              if (val!.length < 6 || val.isEmpty) {
+                              if (val == null || val.length < 6) {
                                 return 'enter Your code';
-                              } else {
-                                return '';
                               }
+                              return null;
                             },
                             length: 6, // Number of input fields
                             onCompleted: (pin) {
@@ -111,10 +107,9 @@ class CheckCodeScreen extends StatelessWidget {
                                                       .get<SharedPreferences>()
                                                       .getString('email')
                                                       .toString())));
+
+                                      print(_pinController.text);
                                     }
-                                    Navigator.of(context)
-                                        .pushNamed('newpassword');
-                                    print(_pinController.text);
                                   },
                                   text: AppStrings.send.tr(),
                                   width: screenWidth * 0.3,

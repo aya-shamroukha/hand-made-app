@@ -13,7 +13,7 @@ class LogOutBloc extends Bloc<LogOutEvent, LogOutState> {
       final isSuccess = await AuthServiceImpl().logOut();
       print('----------------');
       print(isSuccess);
-      if (isSuccess) {
+      if (isSuccess.isRight()) {
         emit(LogOutSuccessState());
       } else {
         emit(LogOutFieldState());

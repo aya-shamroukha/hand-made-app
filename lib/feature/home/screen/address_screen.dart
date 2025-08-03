@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -40,7 +42,7 @@ class AddressScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Image.asset(
-                          'assets/images/destination.png',
+                         AppAssets.destination,
                           width: screenWidth * 0.1,
                           // height: screenHeight * 0.2,
                           //   fit: BoxFit.fitWidth,
@@ -86,7 +88,8 @@ class AddressScreen extends StatelessWidget {
                                       margin: const EdgeInsets.symmetric(
                                           horizontal: 5),
                                       decoration: BoxDecoration(
-                                        color: AppColor.lightbrownText,
+                                        color: AppColor.lightbrownText
+                                            .withOpacity(0.6),
                                         borderRadius: BorderRadius.circular(20),
                                         border: Border.all(
                                             color: AppColor.brownText),

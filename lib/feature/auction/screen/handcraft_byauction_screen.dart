@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -51,14 +52,11 @@ class HandcraftByauctionScreen extends StatelessWidget {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                SizedBox_width(
-                  width: 100.w,
-                ),
-                PositionedForIcon(top: screenHeight * 0.04),
-              ],
+            SizedBox(
+              height: screenHeight * 0.08,
+              child: Stack(children: [
+                PositionedForIcon(top: screenHeight * 0.01, left: 15.w)
+              ]),
             ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -90,124 +88,103 @@ class HandcraftByauctionScreen extends StatelessWidget {
                           ),
                           itemCount: state.model.length,
                           itemBuilder: (context, index) {
-                            return InkWell(
-                              onTap: () {
-                                getIt.get<SharedPreferences>().setInt(
-                                    'id details', state.model[index].id);
-                                Navigator.of(context)
-                                    .pushNamed('categoriesdetails');
-                              },
-                              child: Column(
-                                children: [
-                                  InkWell(
-                                    onTap: () {
-                                      getIt.get<SharedPreferences>().setInt(
-                                          'id details', state.model[index].id);
-                                      print(
-                                          getIt.get<SharedPreferences>().getInt(
-                                                'id details',
-                                              ));
-                                      Navigator.of(context)
-                                          .pushNamed('categoriesdetails');
-                                    },
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Container(
-                                        width: screenWidth * 0.7,
-                                        height: screenHeight * 0.13,
-                                        decoration: BoxDecoration(
-                                          color: AppColor.lightbrownText,
-                                          borderRadius:
-                                              BorderRadius.circular(10),
-                                        ),
-                                        child: ClipRRect(
-                                          borderRadius:
-                                              BorderRadius.circular(10),
-                                          child: Image.network(
-                                            'http://199.192.19.220:5400/${state.model[index].handcraft_image}',
+                            return Column(
+                              children: [
+                                InkWell(
+                                  onTap: () {
+                                    getIt.get<SharedPreferences>().setInt(
+                                        'id details', state.model[index].id);
+                                    print(getIt.get<SharedPreferences>().getInt(
+                                          'id details',
+                                        ));
+                                    Navigator.of(context)
+                                        .pushNamed('categoriesdetails');
+                                  },
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Container(
+                                      width: screenWidth * 0.7,
+                                      height: screenHeight * 0.13,
+                                      decoration: BoxDecoration(
+                                        color: AppColor.lightbrownText,
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      child: ClipRRect(
+                                        borderRadius: BorderRadius.circular(10),
+                                        child: CachedNetworkImage(
+                                            imageUrl:
+                                                'http://159.198.75.161:1220${state.model[index].handcraft_image}',
                                             width: screenWidth * 0.7,
                                             height: screenHeight * 0.02,
                                             fit: BoxFit.fill,
-                                            loadingBuilder:
-                                                (context, error, stackTrace) {
-                                              if (stackTrace == null) {
-                                                return Image.network(
-                                                    width: screenWidth * 0.6,
-                                                    height: screenHeight * 0.02,
-                                                    fit: BoxFit.fill,
-                                                    'http://199.192.19.220:5400/${state.model[index].handcraft_image}');
-                                              } else {
-                                                return Shimmer.fromColors(
+                                            placeholder: (context, url) =>
+                                                Shimmer.fromColors(
                                                   baseColor:
                                                       Colors.grey.shade300,
                                                   highlightColor:
                                                       Colors.grey.shade100,
                                                   child: ShimmerBodyForImage(
-                                                    width: screenWidth * 0.06,
-                                                    height: screenHeight * 0.02,
+                                                    height: screenHeight * 0.13,
+                                                    width: screenWidth * 0.7,
                                                   ),
-                                                );
-                                              }
-                                            },
-                                            errorBuilder:
-                                                (context, error, stackTrace) {
-                                              return Shimmer.fromColors(
-                                                baseColor: Colors.grey.shade300,
-                                                highlightColor:
-                                                    Colors.grey.shade100,
-                                                child: ShimmerBodyForImage(
-                                                  height: screenHeight * 0.2.h,
-                                                  width: screenWidth * 0.4.w,
                                                 ),
-                                              );
-                                            },
-                                          ),
-                                        ),
+                                            errorWidget: (context, url,
+                                                    error) =>
+                                                Shimmer.fromColors(
+                                                  baseColor:
+                                                      Colors.grey.shade300,
+                                                  highlightColor:
+                                                      Colors.grey.shade100,
+                                                  child: ShimmerBodyForImage(
+                                                    width: screenWidth * 0.7,
+                                                    height: screenHeight * 0.13,
+                                                  ),
+                                                )),
                                       ),
                                     ),
                                   ),
-                                  // SizedBox_Height(height: 10.h),
-                                  Text(
-                                    state.model[index].handcraft_name,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displayMedium!
-                                        .copyWith(fontSize: 17),
-                                    textAlign: TextAlign.center,
-                                  ),
-                                  Text(
-                                    state.model[index].handcraft_price,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displayMedium!
-                                        .copyWith(
-                                            fontSize: 13,
-                                            color: AppColor.blodbrownText),
-                                    textAlign: TextAlign.start,
-                                  ),
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        state.model[index].maker.username,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displayMedium!
-                                            .copyWith(
-                                                fontSize: 13,
-                                                color: AppColor.blodbrownText),
-                                        textAlign: TextAlign.start,
-                                      ),
-                                      SizedBox_width(width: 3.w),
-                                      Icon(
-                                        Icons.person,
-                                        color: AppColor.primary,
-                                        size: 13,
-                                      )
-                                    ],
-                                  ),
-                                ],
-                              ),
+                                ),
+                                // SizedBox_Height(height: 10.h),
+                                Text(
+                                  state.model[index].handcraft_name,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displayMedium!
+                                      .copyWith(fontSize: 17),
+                                  textAlign: TextAlign.center,
+                                ),
+                                Text(
+                                  state.model[index].handcraft_price,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displayMedium!
+                                      .copyWith(
+                                          fontSize: 13,
+                                          color: AppColor.blodbrownText),
+                                  textAlign: TextAlign.start,
+                                ),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      state.model[index].maker.username,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displayMedium!
+                                          .copyWith(
+                                              fontSize: 13,
+                                              color: AppColor.blodbrownText),
+                                      textAlign: TextAlign.start,
+                                    ),
+                                    SizedBox_width(width: 3.w),
+                                    Icon(
+                                      Icons.person,
+                                      color: AppColor.primary,
+                                      size: 13,
+                                    )
+                                  ],
+                                ),
+                              ],
                             );
                           }),
                     ),

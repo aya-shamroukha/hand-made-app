@@ -43,13 +43,13 @@ class SignupScreen extends StatelessWidget {
                 child: Form(
                   key: signupbloc.formkey,
                   child: Column(children: [
-                    SizedBox(height: screenHeight * 0.05),
+                    SizedBox(height: screenHeight * 0.09),
                     Center(
                       child: Image.asset(
-                        AppAssets.splash,
-                        width: screenWidth * 0.6,
+                        AppAssets.logoIcon,
+                        width: screenWidth * 0.4,
                         fit: BoxFit.cover,
-                        height: screenHeight * 0.3,
+                        height: screenHeight * 0.2,
                       ),
                     ),
                     //  SizedBox(height: screenHeight * 0.05),
@@ -81,7 +81,7 @@ class SignupScreen extends StatelessWidget {
                     ),
                     CustomTextfield(
                       validate: (val) {
-                        if (val!.length < 8) {
+                        if (val!.length < 5) {
                           return AppStrings.passwordlenght.tr();
                         }
                         return null;

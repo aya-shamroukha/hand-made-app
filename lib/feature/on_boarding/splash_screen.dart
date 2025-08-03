@@ -4,8 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hand_made_app/core/config/local_storage/shared_preferences.dart';
-import 'package:hand_made_app/core/resources/app_assets.dart';
-
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -23,16 +21,13 @@ class _SplashScreenState extends State<SplashScreen>
     super.initState();
     bool isVisited =
         getIt.get<SharedPreferences>().getBool('onboarding') ?? false;
-    Future.delayed(const Duration(seconds: 3), () {
+    Future.delayed(const Duration(milliseconds: 10), () {
       isVisited
           ? Navigator.of(context).pushReplacementNamed("ChangeLangScreen")
           : Navigator.of(context).pushReplacementNamed("bottom");
-    });
-    Future.delayed(const Duration(seconds: 3), () async {
       getIt.get<SharedPreferences>().getString('token') == null
           ? Navigator.of(context).pushReplacementNamed("ChangeLangScreen")
           : Navigator.of(context).pushReplacementNamed("bottom");
-      //GoRouter.of(context).go(Routes().changeLang);
     });
   }
 
@@ -53,12 +48,12 @@ class _SplashScreenState extends State<SplashScreen>
             SizedBox(
               width: 300.w,
               height: 300.h,
-              child: Image.asset(
-                AppAssets.splash,
-              ),
-            ),
-            SizedBox(
-              height: 16.h,
+              // child: Image.asset(
+              //   'assets/images/logoicon2.png',
+              //   fit: BoxFit.cover,
+              //   width: 300.w,
+              //   height: 300.h,
+              // ),
             ),
           ],
         ),

@@ -8,7 +8,7 @@ import '../model/error_model.dart';
 abstract class OrderService {
   getOrder();
   addOrder(AddOrderModel addorder);
-  late String baseUrl = 'http://199.192.19.220:5400/';
+  late String baseUrl = 'http://159.198.75.161:1220/';
 }
 
 class OrderImpl extends OrderService {

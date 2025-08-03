@@ -13,7 +13,6 @@ import 'package:hand_made_app/feature/auth/screen/forget_password_screen.dart';
 import 'package:hand_made_app/feature/auth/screen/login_screen.dart';
 import 'package:hand_made_app/feature/auth/screen/new_password_screen.dart';
 import 'package:hand_made_app/feature/auth/screen/signup_screen.dart';
-import 'package:hand_made_app/feature/categories/bloc/add_new_comment/add_new_comment_bloc.dart';
 import 'package:hand_made_app/feature/categories/bloc/get_rating_bloc/get_rating_bloc.dart';
 import 'package:hand_made_app/feature/categories/screen/ai_screen.dart';
 import 'package:hand_made_app/feature/auction/bloc/auction_bloc/auction_bloc.dart';
@@ -22,11 +21,12 @@ import 'package:hand_made_app/feature/home/bloc/location_details/location_detail
 import 'package:hand_made_app/feature/home/screen/address_screen.dart';
 import 'package:hand_made_app/feature/home/screen/bottom_bar.dart';
 import 'package:hand_made_app/feature/categories/screen/categories_by_id.dart';
-import 'package:hand_made_app/feature/categories/screen/categories_details.dart';
+import 'package:hand_made_app/feature/categories/screen/handcraft_details.dart';
 import 'package:hand_made_app/feature/home/screen/discount_screen.dart';
 import 'package:hand_made_app/feature/home/screen/location_details_screen.dart';
 import 'package:hand_made_app/feature/home/screen/location_screen.dart';
 import 'package:hand_made_app/feature/auction/screen/auction_screen.dart';
+import 'package:hand_made_app/feature/home/screen/search_screen.dart';
 import 'package:hand_made_app/feature/home/screen/setting_screen.dart';
 import 'package:hand_made_app/feature/on_boarding/on_boarding.dart';
 import 'package:hand_made_app/feature/on_boarding/splash_screen.dart';
@@ -52,16 +52,11 @@ void main() async {
   await EasyLocalization.ensureInitialized();
   await initgetit();
   await getIt<Sqflite>().initDb();
-  getIt.get<SharedPreferences>().getString(
-        'languagecode',
-      );
-  getCurrentLocationApp();
-  runApp(EasyLocalization(
+
+  runApp(
+    EasyLocalization(
       path: "assets/translation",
-      supportedLocales: const [
-        Locale('en'),
-        Locale('ar'),
-      ],
+      supportedLocales: const [Locale('en'), Locale('ar')],
       fallbackLocale: const Locale('en'),
       startLocale: const Locale('en'),
       child: MultiBlocProvider(
@@ -72,69 +67,66 @@ void main() async {
             create: (context) => AiBlocBloc()..add(DownloadImageEvent()),
           ),
           BlocProvider(create: (context) => ResetPasswordBloc()),
-          // BlocProvider(create: (context) => AddNewCommentBloc()),
           BlocProvider(
               create: (context) =>
                   AuctionBloc()..add(GetAuctionSuccessEvent())),
           BlocProvider(
-            create: (context) => GetRatingBloc()
-              ..add(GetRatingSuccessEvent(
-                  id: getIt.get<SharedPreferences>().getInt(
-                        'id details',
-                      ))),
-          ),
+              create: (context) => GetRatingBloc()
+                ..add(GetRatingSuccessEvent(
+                  id: getIt.get<SharedPreferences>().getInt('id details'),
+                ))),
           BlocProvider(create: (context) => LocationDetailsBloc()),
         ],
         child: const MyApp(),
-      )));
+      ),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-        designSize: const Size(360, 690),
-        minTextAdapt: true,
-        splitScreenMode: true,
-        builder: (context, child) {
-          return MaterialApp(
-            supportedLocales: context.supportedLocales,
-            localizationsDelegates: context.localizationDelegates,
-            locale: context.locale,
-            debugShowCheckedModeBanner: false,
-            theme: appTheme,
-            home: const SplashScreen(),
-            routes: {
-              'location': (context) => LocationScreen(
-                    fromCart: false,
-                  ),
-              'login': (context) => const LoginScreen(),
-              'setting': (context) => const SettingScreen(),
-              'onboaring': (context) => OnBoaringScreens(),
-              'signup': (context) => const SignupScreen(),
-              'bottom': (context) => const BottomNavBar(),
-              'categoriesdetails': (context) => const CategoriesDetails(),
-              'ChangeLangScreen': (context) => const ChangeLangScreen(),
-              'checkcode': (context) => CheckCodeScreen(),
-              'newpassword': (context) => NewPasswordScreen(),
-              'categoriesbyid': (context) => const CategoriesById(),
-              'forgetpassword': (context) => const ForgetPasswordScreen(),
-              'ai': (context) => const Ai(),
-              'auction': (context) => const AuctionScreen(),
-              'cartscreen': (context) => const CartScreen(),
-              'handauction': (context) => const HandcraftByauctionScreen(),
-              'discount': (context) => const GetAllDiscountScreen(),
-              'locationdetails': (context) => LocationDetailsScreen(
-                    fromCart: false,
-                  ),
-              'address': (context) => AddressScreen(),
-              'maker': (context) => const MakerByAuctionScreen(),
-              'finalorder': (context) => const TheFinalOrderScreen()
-            },
-          );
-        });
+      designSize: const Size(360, 690),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (context, child) {
+        return MaterialApp(
+          supportedLocales: context.supportedLocales,
+          localizationsDelegates: context.localizationDelegates,
+          locale: context.locale,
+          debugShowCheckedModeBanner: false,
+          theme: appTheme,
+          home: const SplashScreen(),
+          routes: {
+            'location': (context) => const LocationScreen(fromCart: false),
+            'login': (context) => const LoginScreen(),
+            'setting': (context) => const SettingScreen(),
+            'onboaring': (context) => OnBoaringScreens(),
+            'signup': (context) => const SignupScreen(),
+            'bottom': (context) => const BottomNavBar(),
+            'categoriesdetails': (context) => const CategoriesDetails(),
+            'ChangeLangScreen': (context) => const ChangeLangScreen(),
+            'checkcode': (context) => CheckCodeScreen(),
+            'newpassword': (context) => NewPasswordScreen(),
+            'categoriesbyid': (context) => const CategoriesById(),
+            'forgetpassword': (context) => ForgetPasswordScreen(),
+            'ai': (context) => const Ai(),
+            'auction': (context) => const AuctionScreen(),
+            'cartscreen': (context) => const CartScreen(),
+            'handauction': (context) => const HandcraftByauctionScreen(),
+            'discount': (context) => const GetAllDiscountScreen(),
+            'locationdetails': (context) =>
+                LocationDetailsScreen(fromCart: false),
+            'address': (context) => AddressScreen(),
+            'maker': (context) => const MakerByAuctionScreen(),
+            'finalorder': (context) => const TheFinalOrderScreen(),
+            'search': (context) => const SearchScreen(),
+          },
+        );
+      },
+    );
   }
 }

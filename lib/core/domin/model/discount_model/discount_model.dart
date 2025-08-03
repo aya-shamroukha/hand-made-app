@@ -55,8 +55,9 @@ class DiscountModel {
       from_date: map['from_date'] as String,
       to_date: map['to_date'] as String,
       count: map['count'] as int,
-      handcrafts: List<dynamic>.from((map['handcrafts'] as List<dynamic>),
-     ) );
+ handcrafts: List<HandCrafts>.from(
+      (map['handcrafts'] as List<dynamic>).map(
+        (x) => HandCrafts.fromMap(x as Map<String, dynamic>),     )));
   }
 
   String toJson() => json.encode(toMap());

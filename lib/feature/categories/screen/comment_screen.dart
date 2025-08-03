@@ -19,11 +19,10 @@ import '../../share/sized_box.dart';
 import '../bloc/add_new_comment/add_new_comment_bloc.dart';
 import '../bloc/add_new_comment/add_new_comment_event.dart';
 import '../bloc/add_new_comment/add_new_comment_state.dart';
-import '../widget/bottomSheet_forcomment.dart';
 
 // ignore: must_be_immutable
 class CommentScreen extends StatefulWidget {
-  CommentScreen({super.key});
+  const CommentScreen({super.key});
 
   @override
   State<CommentScreen> createState() => _CommentScreenState();

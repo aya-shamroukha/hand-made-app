@@ -1,9 +1,6 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hand_made_app/core/resources/app_color.dart';
-import 'package:hand_made_app/core/resources/app_string.dart';
 
 import '../../share/sized_box.dart';
 
@@ -19,7 +16,7 @@ class ColumnForDetailsLocation extends StatelessWidget {
   final TextEditingController controller;
   final String text;
   final String hint;
-  final dynamic? validator;
+  final dynamic validator;
   //final double height;
   @override
   Widget build(BuildContext context) {
@@ -66,7 +63,10 @@ class ColumnForDetailsLocation extends StatelessWidget {
                   hintText: hint,
                   filled: false),
               controller: controller,
-              style: Theme.of(context).textTheme.displaySmall,
+              style: Theme.of(context)
+                  .textTheme
+                  .displaySmall!
+                  .copyWith(color: AppColor.blodbrownText),
             ),
           ),
         ),

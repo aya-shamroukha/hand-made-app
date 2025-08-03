@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -5,7 +6,6 @@ import 'package:hand_made_app/core/resources/app_color.dart';
 import 'package:hand_made_app/feature/categories/bloc/get_categories/get_categories_byid_bloc/get_categories_by_id_bloc.dart';
 import 'package:hand_made_app/feature/categories/bloc/get_categories/get_categories_byid_bloc/get_categories_by_id_event.dart';
 import 'package:hand_made_app/feature/share/positioned_for_icon.dart';
-import 'package:hand_made_app/feature/share/sized_box.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -32,14 +32,11 @@ class CategoriesById extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              SizedBox_width(
-                width: 100.w,
-              ),
-              PositionedForIcon(top: screenHeight * 0.04),
-            ],
+          SizedBox(
+            height: screenHeight * 0.08,
+            child: Stack(children: [
+              PositionedForIcon(top: screenHeight * 0.01, left: 15.w)
+            ]),
           ),
           BlocBuilder<GetCategoriesByIdBloc, GetCategoriesByIdState>(
             builder: (context, state) {
@@ -62,6 +59,7 @@ class CategoriesById extends StatelessWidget {
                                   getIt.get<SharedPreferences>().setInt(
                                       'id details',
                                       state.getCategories[index].id);
+
                                   print(getIt.get<SharedPreferences>().getInt(
                                         'id details',
                                       ));
@@ -79,45 +77,32 @@ class CategoriesById extends StatelessWidget {
                                     ),
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(10),
-                                      child: Image.network(
-                                        'http://199.192.19.220:5400/${state.getCategories[index].handcraft_image}',
-                                        width: screenWidth * 0.7,
-                                        height: screenHeight * 0.02,
-                                        fit: BoxFit.fill,
-                                        loadingBuilder:
-                                            (context, error, stackTrace) {
-                                          if (stackTrace == null) {
-                                            return Image.network(
-                                                width: screenWidth * 0.6,
-                                                height: screenHeight * 0.02,
-                                                fit: BoxFit.contain,
-                                                // scale: 0.5,
-                                                'http://199.192.19.220:5400/${state.getCategories[index].handcraft_image}');
-                                          } else {
-                                            return Shimmer.fromColors(
-                                              baseColor: Colors.grey.shade300,
-                                              highlightColor:
-                                                  Colors.grey.shade100,
-                                              child: ShimmerBodyForImage(
-                                                width: screenWidth * 0.06,
-                                                height: screenHeight * 0.02,
+                                      child: CachedNetworkImage(
+                                          imageUrl:
+                                              'http://159.198.75.161:1220${state.getCategories[index].handcraft_image}',
+                                          width: screenWidth * 0.7,
+                                          height: screenHeight * 0.02,
+                                          fit: BoxFit.fill,
+                                          placeholder: (context, url) =>
+                                              Shimmer.fromColors(
+                                                baseColor: Colors.grey.shade300,
+                                                highlightColor:
+                                                    Colors.grey.shade100,
+                                                child: ShimmerBodyForImage(
+                                                  width: screenWidth * 0.7,
+                                                  height: screenHeight * 0.13,
+                                                ),
                                               ),
-                                            );
-                                          }
-                                        },
-                                        errorBuilder:
-                                            (context, error, stackTrace) {
-                                          return Shimmer.fromColors(
-                                            baseColor: Colors.grey.shade300,
-                                            highlightColor:
-                                                Colors.grey.shade100,
-                                            child: ShimmerBodyForImage(
-                                              height: screenHeight * 0.2.h,
-                                              width: screenWidth * 0.4.w,
-                                            ),
-                                          );
-                                        },
-                                      ),
+                                          errorWidget: (context, url, error) =>
+                                              Shimmer.fromColors(
+                                                baseColor: Colors.grey.shade300,
+                                                highlightColor:
+                                                    Colors.grey.shade100,
+                                                child: ShimmerBodyForImage(
+                                                  width: screenWidth * 0.7,
+                                                  height: screenHeight * 0.13,
+                                                ),
+                                              )),
                                     ),
                                   ),
                                 ),

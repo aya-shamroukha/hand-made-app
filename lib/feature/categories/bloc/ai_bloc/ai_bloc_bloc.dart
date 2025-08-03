@@ -12,10 +12,23 @@ import 'ai_bloc_event.dart';
 import 'ai_bloc_state.dart';
 
 class AiBlocBloc extends Bloc<AiBlocEvent, AiBlocState> {
-  final craftImagePath = getIt.get<SharedPreferences>().getString('craftimage');
 
   AiBlocBloc() : super(AiBlocInitial()) {
-    on<AiEventSuccess>((event, emit) async {
+    on<AIVaseEventSuccess>((event, emit) async {
+      emit(AiVaseLoadingState());
+      try {
+        print('---------------------------------------------------------');
+        print('befor ai');
+        final res = await AiImpl().vaseTable(event.vaseModel);
+        dynamic data = (res['image_url']);
+        print('---------------------------------------------------------');
+        print(res);
+        emit(AiVaseSuccessState(imageUrl: data));
+      } catch (e) {
+        emit(AiVaseErrorState(message: 'error'));
+      }
+    });
+      on<AiEventSuccess>((event, emit) async {
       emit(AiLoadingState());
       try {
         print('---------------------------------------------------------');
@@ -30,8 +43,10 @@ class AiBlocBloc extends Bloc<AiBlocEvent, AiBlocState> {
         emit(AiErrorState(message: 'error'));
       }
     });
-    on<DownloadImageEvent>(
+     on<DownloadImageEvent>(
       (event, emit) async {
+         final craftImagePath = getIt.get<SharedPreferences>().getString('craftimage');
+
         Dio dio = Dio();
         Directory directory = await getApplicationDocumentsDirectory();
 
@@ -51,5 +66,8 @@ class AiBlocBloc extends Bloc<AiBlocEvent, AiBlocState> {
         }
       },
     );
+    on<AiEventInitial>((event, emit) {
+      emit(AiBlocInitial());
+    });
   }
 }

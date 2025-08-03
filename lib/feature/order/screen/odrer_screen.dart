@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,7 +13,6 @@ import 'package:shimmer/shimmer.dart';
 
 import '../../../core/resources/app_color.dart';
 import '../../share/shimmer_body.dart';
-
 
 class OrderScreen extends StatelessWidget {
   const OrderScreen({super.key});
@@ -52,57 +52,48 @@ class OrderScreen extends StatelessWidget {
             BlocBuilder<GetOrderBloc, GetOrderState>(
               builder: (context, state) {
                 if (state is GetOrderSuccessState) {
-                  return SizedBox(
-                    height: screenHeight * 0.79,
-                    child: Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: ListView.builder(
-                            // separatorBuilder: (context, index) {
-                            //   return Padding(
-                            //     padding:
-                            //         const EdgeInsets.symmetric(horizontal: 15.0),
-                            //     child: Divider(
-                            //       color: AppColor.lightbrownText,
-                            //     ),
-                            //   );
-                            // },
-                            itemCount: state.order.length,
-                            itemBuilder: (context, index) {
-                              final order = state.order[index];
-                              return InkWell(
-                                //                       // onTap: () {
-                                //                       //   Navigator.of(context).pushNamed('clothes_details',
-                                //                       //       arguments: state.order[index].id);
-                                //                       // },
-                                child: Padding(
-                                  padding:
-                                      const EdgeInsets.symmetric(vertical: 8.0),
-                                  child: Container(
-                                      decoration: BoxDecoration(
-                                          color: AppColor.lightbrownText
-                                              .withOpacity(0.6),
-                                          borderRadius:
-                                              BorderRadius.circular(20)),
-                                      child: ListTile(
-                                        leading: ClipRRect(
-                                          borderRadius:
-                                              BorderRadius.circular(20),
-                                          child: Image.network(
-                                            'http://199.192.19.220:5400/${order.orderhandcrafts[0].handcraft.handcraft_image}',
+                  return Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: ListView.builder(
+                          // separatorBuilder: (context, index) {
+                          //   return Padding(
+                          //     padding:
+                          //         const EdgeInsets.symmetric(horizontal: 15.0),
+                          //     child: Divider(
+                          //       color: AppColor.lightbrownText,
+                          //     ),
+                          //   );
+                          // },
+                          itemCount: state.order.length,
+                          itemBuilder: (context, index) {
+                            final order = state.order[index];
+                            return InkWell(
+                              //                       // onTap: () {
+                              //                       //   Navigator.of(context).pushNamed('clothes_details',
+                              //                       //       arguments: state.order[index].id);
+                              //                       // },
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 8.0),
+                                child: Container(
+                                    height: screenHeight * 0.11,
+                                    decoration: BoxDecoration(
+                                        color: AppColor.lightbrownText
+                                            .withOpacity(0.6),
+                                        borderRadius:
+                                            BorderRadius.circular(20)),
+                                    child: ListTile(
+                                      leading: ClipRRect(
+                                        borderRadius: BorderRadius.circular(20),
+                                        child: CachedNetworkImage(
+                                            imageUrl:
+                                                'http://159.198.75.161:1220${order.orderhandcrafts[0].handcraft.handcraft_image}',
                                             width: screenWidth * 0.15,
                                             height: screenHeight * 0.2,
                                             fit: BoxFit.fitWidth,
-                                            loadingBuilder:
-                                                (context, error, stackTrace) {
-                                              if (stackTrace == null) {
-                                                return Image.network(
-                                                    width: screenWidth * 0.15,
-                                                    height: screenHeight * 0.2,
-                                                    fit: BoxFit.fitWidth,
-                                                    'http://199.192.19.220:5400/${order.orderhandcrafts[0].handcraft.handcraft_image}');
-                                              } else {
-                                                return Shimmer.fromColors(
+                                            placeholder: (context, url) =>
+                                                Shimmer.fromColors(
                                                   baseColor:
                                                       Colors.grey.shade300,
                                                   highlightColor:
@@ -111,104 +102,114 @@ class OrderScreen extends StatelessWidget {
                                                     width: screenWidth * 0.15,
                                                     height: screenHeight * 0.2,
                                                   ),
-                                                );
-                                              }
-                                            },
-                                            errorBuilder:
-                                                (context, error, stackTrace) {
-                                              return Shimmer.fromColors(
-                                                baseColor: Colors.grey.shade300,
-                                                highlightColor:
-                                                    Colors.grey.shade100,
-                                                child: ShimmerBodyForImage(
-                                                  width: screenWidth * 0.15,
-                                                  height: screenHeight * 0.2,
                                                 ),
-                                              );
-                                            },
-                                          ),
+                                            errorWidget: (context, url,
+                                                    error) =>
+                                                Shimmer.fromColors(
+                                                  baseColor:
+                                                      Colors.grey.shade300,
+                                                  highlightColor:
+                                                      Colors.grey.shade100,
+                                                  child: ShimmerBodyForImage(
+                                                    width: screenWidth * 0.15,
+                                                    height: screenHeight * 0.2,
+                                                  ),
+                                                )),
+                                      ),
+                                      title: Text(
+                                        order.orderhandcrafts[0].handcraft
+                                            .handcraft_name,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall!
+                                            .copyWith(
+                                              color: AppColor.brown,
+                                            ),
+                                      ),
+                                      subtitle: SizedBox(
+                                        width: 30.w,
+                                        height: 30.h,
+                                        child: Row(
+                                          children: [
+                                            Text(
+                                              '${AppStrings.isdeliverd.tr()} :',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .displaySmall!
+                                                  .copyWith(
+                                                      color: AppColor.brown,
+                                                      fontSize: 13.sp),
+                                            ),
+                                            Container(
+                                              width: 25.w,
+                                              height: 20.h,
+                                              decoration: BoxDecoration(
+                                                  color: AppColor.lightbrownText
+                                                      .withOpacity(0.5),
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          20)),
+                                              child: Icon(
+                                                state.order[index].delivery
+                                                    ? Icons.check
+                                                    : Icons.close,
+                                                color:
+                                                    state.order[index].delivery
+                                                        ? AppColor.primary
+                                                        : AppColor.red,
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                        title: Text(
-                                          order.orderhandcrafts[0].handcraft
-                                              .handcraft_name,
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall!
-                                              .copyWith(
-                                                color: AppColor.brown,
-                                              ),
+                                      ),
+                                      trailing: SizedBox(
+                                        //height: screenHeight * 0.08,
+                                        width: 120.w,
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.end,
+                                          children: [
+                                            Text(
+                                              '${state.order[index].full_price.toString()} ل.س',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .displaySmall!
+                                                  .copyWith(
+                                                      color: AppColor
+                                                          .blodbrownText,
+                                                      fontSize: 11.sp),
+                                            ),
+                                            // SizedBox_Height(height: 5.h),
+                                            Text(
+                                              order.date_of_order.toString(),
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .displaySmall!
+                                                  .copyWith(
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                      color: AppColor
+                                                          .blodbrownText,
+                                                      fontSize: 11.sp),
+                                            ),
+                                            Text(
+                                              overflow: TextOverflow.ellipsis,
+                                              state.order[index].location,
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .displaySmall!
+                                                  .copyWith(
+                                                      color: AppColor
+                                                          .blodbrownText,
+                                                      fontSize: 11.sp),
+                                            ),
+                                          ],
                                         ),
-                                        subtitle: SizedBox(
-                                          width: 50,
-                                          height: 50,
-                                          child: Row(
-                                            children: [
-                                              Text(
-                                                '${AppStrings.isdeliverd.tr()} :',
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .displaySmall!
-                                                    .copyWith(
-                                                        color: AppColor.brown,
-                                                        fontSize: 13.sp),
-                                              ),
-                                              Container(
-                                                width: 25.w,
-                                                height: 20.h,
-                                                decoration: BoxDecoration(
-                                                    color: AppColor
-                                                        .lightbrownText
-                                                        .withOpacity(0.5),
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            20)),
-                                                child: Icon(
-                                                  state.order[index].delivery
-                                                      ? Icons.check
-                                                      : Icons.close,
-                                                  color: state
-                                                          .order[index].delivery
-                                                      ? AppColor.primary
-                                                      : AppColor.red,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        trailing: SizedBox(
-                                          height: 70,
-                                          width: 120,
-                                          child: Column(
-                                            children: [
-                                              Text(
-                                                '${state.order[index].full_price.toString()} ل.س',
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .displaySmall!
-                                                    .copyWith(
-                                                        color: AppColor
-                                                            .blodbrownText,
-                                                        fontSize: 11.sp),
-                                              ),
-                                              SizedBox_Height(height: 5.h),
-                                              Text(
-                                                order.date_of_order.toString(),
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .displaySmall!
-                                                    .copyWith(
-                                                        color: AppColor
-                                                            .blodbrownText,
-                                                        fontSize: 11.sp),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      )),
-                                ),
-                              );
-                            }),
-                      ),
+                                      ),
+                                    )),
+                              ),
+                            );
+                          }),
                     ),
                   );
                 } else {

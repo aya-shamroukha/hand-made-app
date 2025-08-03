@@ -18,7 +18,7 @@ abstract class CategoriesService {
   deleteComment(int id);
   upDateComment(int id, UpdaeteCommentModel model);
 
-  late String baseUrl = 'http://199.192.19.220:5400/';
+  late String baseUrl = 'http://159.198.75.161:1220/';
 }
 
 class CategoriesImpl extends CategoriesService {

@@ -10,7 +10,7 @@ class Maker {
   });
 
   Maker copyWith({
-    dynamic? maker_id,
+    dynamic maker_id,
     GetMakerByAuctionModel? maker_details,
   }) {
     return Maker(
@@ -69,7 +69,7 @@ class GetMakerByAuctionModel {
   });
 
   GetMakerByAuctionModel copyWith({
-    dynamic? phone_number,
+    dynamic phone_number,
     String? telegram_id,
     String? image,
     String? username,

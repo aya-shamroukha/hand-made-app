@@ -58,89 +58,83 @@ class AuctionScreen extends StatelessWidget {
                             itemCount: state.model.length,
                             itemBuilder: (context, index) {
                               return Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  SizedBox_width(width: 10.w),
-                                  Column(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      InkWell(
-                                        onTap: () {
-                                          getIt.get<SharedPreferences>().setInt(
-                                              'auctionId',
-                                              state.model[index].id);
-                                          Navigator.of(context)
-                                              .pushNamed('handauction');
-                                        },
-                                        child: Container(
-                                          padding: const EdgeInsets.all(10),
-                                          height: screenHeight * 0.17,
-                                          width: screenWidth * 0.9,
-                                          decoration: BoxDecoration(
-                                              color: AppColor.lightbrownText
-                                                  .withOpacity(0.6),
-                                              borderRadius:
-                                                  BorderRadius.circular(20)),
-                                          child: Column(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.start,
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                state.model[index].name,
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .displayMedium,
-                                              ),
-                                              SizedBox_Height(height: 5.h),
-                                              Text(
-                                                state.model[index].description,
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .displayMedium!
-                                                    .copyWith(
-                                                        color: AppColor.brown
-                                                            .withOpacity(0.7),
-                                                        fontSize: 17),
-                                              ),
-                                              SizedBox_Height(height: 5.h),
-                                              RowForIconAndText(
-                                                textStyle: Theme.of(context)
-                                                    .textTheme
-                                                    .displayMedium!
-                                                    .copyWith(
-                                                        color: AppColor.brown
-                                                            .withOpacity(0.7),
-                                                        fontSize: 17,
-                                                        overflow:
-                                                            TextOverflow.clip),
-                                                text:
-                                                    state.model[index].location,
-                                                icon:
-                                                    Icons.location_on_outlined,
-                                              ),
-                                              SizedBox_Height(height: 5.h),
-                                              RowForIconAndText(
-                                                textStyle: Theme.of(context)
-                                                    .textTheme
-                                                    .displayMedium!
-                                                    .copyWith(
-                                                        color: AppColor.brown
-                                                            .withOpacity(0.7),
-                                                        fontSize: 17,
-                                                        overflow:
-                                                            TextOverflow.clip),
-                                                text: state
-                                                    .model[index].from_date,
-                                                icon: Icons.access_time,
-                                              ),
-                                            ],
-                                          ),
+                                  InkWell(
+                                    onTap: () {
+                                      getIt.get<SharedPreferences>().setInt(
+                                          'auctionId', state.model[index].id);
+                                      Navigator.of(context)
+                                          .pushNamed('handauction');
+                                    },
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Container(
+                                        padding: const EdgeInsets.all(10),
+                                        height: screenHeight * 0.17,
+                                        width: screenWidth * 0.9,
+                                        decoration: BoxDecoration(
+                                            color: AppColor.lightbrownText
+                                                .withOpacity(0.6),
+                                            borderRadius:
+                                                BorderRadius.circular(20)),
+                                        child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              state.model[index].name,
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .displayMedium,
+                                            ),
+                                            SizedBox_Height(height: 5.h),
+                                            Text(
+                                              state.model[index].description,
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .displayMedium!
+                                                  .copyWith(
+                                                      color: AppColor.brown
+                                                          .withOpacity(0.7),
+                                                      fontSize: 17),
+                                            ),
+                                            SizedBox_Height(height: 5.h),
+                                            RowForIconAndText(
+                                              textStyle: Theme.of(context)
+                                                  .textTheme
+                                                  .displayMedium!
+                                                  .copyWith(
+                                                      color: AppColor.brown
+                                                          .withOpacity(0.7),
+                                                      fontSize: 17,
+                                                      overflow:
+                                                          TextOverflow.clip),
+                                              text: state.model[index].location,
+                                              icon: Icons.location_on_outlined,
+                                            ),
+                                            SizedBox_Height(height: 5.h),
+                                            RowForIconAndText(
+                                              textStyle: Theme.of(context)
+                                                  .textTheme
+                                                  .displayMedium!
+                                                  .copyWith(
+                                                      color: AppColor.brown
+                                                          .withOpacity(0.7),
+                                                      fontSize: 17,
+                                                      overflow:
+                                                          TextOverflow.clip),
+                                              text:
+                                                  state.model[index].from_date,
+                                              icon: Icons.access_time,
+                                            ),
+                                          ],
                                         ),
                                       ),
-                                    ],
+                                    ),
                                   ),
                                 ],
                               );

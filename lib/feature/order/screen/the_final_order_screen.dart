@@ -74,6 +74,8 @@ class TheFinalOrderScreen extends StatelessWidget {
                   }
                 },
                 builder: (context, state) {
+                                                    var bloc = BlocProvider.of<LocationDetailsBloc>(context);
+
                   return SingleChildScrollView(
                     child: Padding(
                       padding: const EdgeInsets.all(8.0),
@@ -230,6 +232,7 @@ class TheFinalOrderScreen extends StatelessWidget {
                                         context.read<AddOrderBloc>().add(
                                             AddOrderSuccessEvent(
                                                 addOrderModel: AddOrderModel(
+                                                  location: '${bloc.area.text} , ${bloc.street.text},, ${bloc.details.text}',
                                                     customer_phone:
                                                         '0931824106',
                                                     handcraft: cartBloc
@@ -259,23 +262,6 @@ class TheFinalOrderScreen extends StatelessWidget {
   }
 }
 
-Widget _buildCartItem(dynamic item) {
-  return ListTile(
-    leading: Image.network(
-      'http://199.192.19.220:5400/${item.handcraft_image}',
-      width: 50,
-      height: 50,
-      fit: BoxFit.cover,
-    ),
-    title: Text(item.handcraft_name),
-    subtitle: Text(
-      item.discounts.isEmpty
-          ? '${item.handcraft_price} ل.س'
-          : '${item.discounted_price} ل.س',
-    ),
-    trailing: Text('Quantity: ${item.quantity}'),
-  );
-}
 
 String _calculateTotalPrice(List<dynamic> cartItems) {
   double totalPrice = cartItems.fold(0, (sum, item) {

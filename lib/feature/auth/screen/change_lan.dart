@@ -75,7 +75,7 @@ class _ChangeLangScreenState extends State<ChangeLangScreen> {
                 },
                 text: 'English',
                 width: 170,
-                textcolor: AppColor.lightbrownText,
+                textcolor: AppColor.background,
                 height: 40,
               ),
               CustomButton(
@@ -95,7 +95,7 @@ class _ChangeLangScreenState extends State<ChangeLangScreen> {
                 text: 'العربية',
                 width: 170,
                 height: 40,
-                textcolor: AppColor.lightbrownText,
+                textcolor: AppColor.background,
               ),
             ],
           )

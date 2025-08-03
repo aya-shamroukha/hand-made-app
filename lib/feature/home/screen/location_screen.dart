@@ -43,7 +43,7 @@ class MarkerDate {
 }
 
 class LocationScreen extends StatefulWidget {
-  LocationScreen({super.key, required this.fromCart});
+  const LocationScreen({super.key, required this.fromCart});
 
   @override
   State<LocationScreen> createState() => _LocationScreenState();

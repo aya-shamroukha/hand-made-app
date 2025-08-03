@@ -55,5 +55,6 @@ ThemeData appTheme = ThemeData(
       focusedBorder: UnderlineInputBorder(
           //  borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: AppColor.primary)),
-      hintStyle: TextStyle(fontSize: 13.sp, color: AppColor.blodbrownText),
+      hintStyle: TextStyle(
+          fontSize: 13.sp, color: AppColor.blodbrownText.withOpacity(0.3)),
     ));

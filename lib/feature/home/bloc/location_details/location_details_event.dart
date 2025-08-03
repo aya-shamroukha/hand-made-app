@@ -1,4 +1,4 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
+// ignore_for_file: public_member_api_docs, sort_constructors_first, must_be_immutable
 
 import 'package:equatable/equatable.dart';
 
@@ -12,17 +12,17 @@ class LocationDetailsEvent extends Equatable {
 
 class InsertDetailsEvent extends LocationDetailsEvent {
   final LocationModel locationModel;
+  const InsertDetailsEvent({required this.locationModel});
   @override
-  InsertDetailsEvent({required this.locationModel});
   List<Object> get props => [locationModel];
 }
 
 class UpdateDetailsEvent extends LocationDetailsEvent {
   int id;
-  @override
   UpdateDetailsEvent({
     required this.id,
   });
+  @override
   List<Object> get props => [id];
 }
 

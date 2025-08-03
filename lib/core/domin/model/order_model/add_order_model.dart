@@ -5,18 +5,22 @@ import 'package:flutter/foundation.dart';
 
 class AddOrderModel {
   final String customer_phone;
+  final String location;
   final List<HandCraft> handcraft;
   AddOrderModel({
     required this.customer_phone,
+    required this.location,
     required this.handcraft,
   });
 
   AddOrderModel copyWith({
     String? customer_phone,
+    String? location,
     List<HandCraft>? handcraft,
   }) {
     return AddOrderModel(
       customer_phone: customer_phone ?? this.customer_phone,
+      location: location ?? this.location,
       handcraft: handcraft ?? this.handcraft,
     );
   }
@@ -24,6 +28,7 @@ class AddOrderModel {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customer_phone': customer_phone,
+      'location': location,
       'handcraft': handcraft.map((x) => x.toMap()).toList(),
     };
   }
@@ -31,6 +36,7 @@ class AddOrderModel {
   factory AddOrderModel.fromMap(Map<String, dynamic> map) {
     return AddOrderModel(
       customer_phone: map['customer_phone'] as String,
+      location: map['location'] as String,
       handcraft: List<HandCraft>.from(
         (map['handcraft'] as List<dynamic>).map<HandCraft>(
           (x) => HandCraft.fromMap(x as Map<String, dynamic>),
@@ -46,18 +52,20 @@ class AddOrderModel {
 
   @override
   String toString() =>
-      'AddOrderModel(customer_phone: $customer_phone, handcraft: $handcraft)';
+      'AddOrderModel(customer_phone: $customer_phone, location: $location, handcraft: $handcraft)';
 
   @override
   bool operator ==(covariant AddOrderModel other) {
     if (identical(this, other)) return true;
 
     return other.customer_phone == customer_phone &&
+        other.location == location &&
         listEquals(other.handcraft, handcraft);
   }
 
   @override
-  int get hashCode => customer_phone.hashCode ^ handcraft.hashCode;
+  int get hashCode =>
+      customer_phone.hashCode ^ location.hashCode ^ handcraft.hashCode;
 }
 
 class HandCraft {

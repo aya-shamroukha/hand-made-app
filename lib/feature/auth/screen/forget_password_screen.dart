@@ -19,14 +19,15 @@ import '../../share/positioned_for_icon.dart';
 import '../../share/toast.dart';
 import '../bloc/reset_password_bloc/reset_password_state.dart';
 
+// ignore: must_be_immutable
 class ForgetPasswordScreen extends StatelessWidget {
-  const ForgetPasswordScreen({super.key});
+  ForgetPasswordScreen({super.key});
 
+  TextEditingController email = TextEditingController();
   @override
   Widget build(BuildContext context) {
     var screenHeight = MediaQuery.of(context).size.height;
     var reset = BlocProvider.of<ResetPasswordBloc>(context);
-    TextEditingController email = TextEditingController();
 
     return BlocConsumer<ResetPasswordBloc, ResetPasswordState>(
       listener: (context, state) {
@@ -53,14 +54,11 @@ class ForgetPasswordScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            SizedBox_width(
-                              width: 100.w,
-                            ),
-                            PositionedForIcon(top: screenHeight * 0.04),
-                          ],
+                        SizedBox(
+                          height: screenHeight * 0.08,
+                          child: Stack(children: [
+                            PositionedForIcon(top: screenHeight * 0.01, left: 0)
+                          ]),
                         ),
                         SizedBox_Height(height: 60.h),
                         Image.asset(AppAssets.forgetPassword),
@@ -77,6 +75,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                         ),
                         SizedBox_Height(height: 10.h),
                         CustomTextfield(
+                          controller: email,
                           labeltext: AppStrings.email.tr(),
                           validate: (val) {
                             if (val.isEmpty || !val.contains('@gmail.com')) {
@@ -98,10 +97,8 @@ class ForgetPasswordScreen extends StatelessWidget {
                                       context.read<ResetPasswordBloc>().add(
                                           SendEmailEvent(
                                               sendEmailModel: SendEmailModel(
-                                                  email: email.text
-                                                      .toString()
-                                                      .toString())
-                                                      ));
+                                                  email:
+                                                      email.text.toString())));
                                     }
                                     // else {
                                     //   showTost(

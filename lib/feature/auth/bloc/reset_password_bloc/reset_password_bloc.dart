@@ -22,7 +22,7 @@ class ResetPasswordBloc extends Bloc<ResetPasswordEvent, ResetPasswordState> {
             await AuthServiceImpl().sendEmail(event.sendEmailModel);
         print('----------------');
         print(isSuccess);
-        if (isSuccess) {
+        if (isSuccess.isRight()) {
           emit(SendEmailSuccessState());
         }
       } catch (e) {
@@ -38,7 +38,7 @@ class ResetPasswordBloc extends Bloc<ResetPasswordEvent, ResetPasswordState> {
         final isSuccess = await AuthServiceImpl().sendCode(event.sendCodeModel);
         print('----------------');
         print(isSuccess);
-        if (isSuccess) {
+        if (isSuccess.isRight()) {
           emit(SendCodeSuccessState());
         }
       } catch (e) {
@@ -54,7 +54,7 @@ class ResetPasswordBloc extends Bloc<ResetPasswordEvent, ResetPasswordState> {
             await AuthServiceImpl().sendPassword(event.sendPasswordModel);
         print('----------------');
         print(isSuccess);
-        if (isSuccess) {
+        if (isSuccess.isRight()) {
           emit(SendNewPasswordSuccessState());
         }
       } catch (e) {

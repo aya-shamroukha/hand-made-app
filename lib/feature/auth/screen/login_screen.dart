@@ -55,13 +55,13 @@ class _LoginScreenState extends State<LoginScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        SizedBox_Height(height: screenHeight * 0.05),
+                        SizedBox_Height(height: screenHeight * 0.12),
                         Center(
                           child: Image.asset(
-                            AppAssets.splash,
-                            width: screenWidth * 0.6,
+                            AppAssets.logoIcon,
+                            width: screenWidth * 0.4,
                             fit: BoxFit.cover,
-                            height: screenHeight * 0.3,
+                            height: screenHeight * 0.2,
                           ),
                         ),
 
@@ -123,7 +123,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     .displaySmall!
                                     .copyWith(
                                       fontSize: 13,
-                                      color: AppColor.brownText,
+                                      color: AppColor.blodbrownText,
                                       decorationColor: AppColor.primary,
                                       decoration: TextDecoration.underline,
                                     ),
@@ -150,7 +150,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                               username: loginbloc.username.text,
                                               password: loginbloc.password.text,
                                             )));
-                                       
                                       } else {
                                         showTost(
                                             message:

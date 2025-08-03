@@ -32,8 +32,11 @@ class CustomTextfield extends StatelessWidget {
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 22.0, vertical: 10),
         child: TextFormField(
-          autocorrect: false,
-          style: Theme.of(context).textTheme.displaySmall!,
+          // autocorrect: true,
+          style: Theme.of(context)
+              .textTheme
+              .displaySmall!
+              .copyWith(color: AppColor.lightbrownText),
           keyboardType: textInputType,
           validator: validate,
           obscureText: isScreat,
@@ -42,8 +45,16 @@ class CustomTextfield extends StatelessWidget {
           controller: controller,
           cursorColor: AppColor.primary,
           decoration: InputDecoration(
-              border: InputBorder.none,
+              border: UnderlineInputBorder(
+                  borderSide: BorderSide(color: AppColor.primary)),
+              enabledBorder: UnderlineInputBorder(
+                  borderSide: BorderSide(color: AppColor.primary)),
+              focusedBorder: UnderlineInputBorder(
+                  borderSide: BorderSide(color: AppColor.primary)),
+              errorBorder: UnderlineInputBorder(
+                  borderSide: BorderSide(color: AppColor.primary)),
               hintText: labeltext,
+              hintStyle: TextStyle(color: AppColor.blodbrownText),
               prefixIcon: prefixIcon,
               suffixIcon: suffixicon),
         ),

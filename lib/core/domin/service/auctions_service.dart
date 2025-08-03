@@ -8,7 +8,7 @@ abstract class AuctionsService {
   getAuction();
   getMakersByAuction(int id);
   getHandcraftByAuction(int id);
-  late String baseUrl = 'http://199.192.19.220:5400/';
+  late String baseUrl = 'http://159.198.75.161:1220/';
 }
 
 class AuctionImpl extends AuctionsService {
